@@ -7,7 +7,7 @@
 <meta name="description" content="A Windows browser that blocks trackers from the start and folds a pile of open tabs into one table.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#c8e6ee">
+<meta name="theme-color" content="#1b0410">
 <link rel="canonical" href="https://surfold.com/">
 <meta property="og:title" content="Surfold, a private browser for Windows">
 <meta property="og:description" content="Blocks trackers from the start. Folds a pile of open tabs into one table.">
@@ -17,102 +17,151 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/shrikhand.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script src="intro.js"></script>
+<script src="surf.js" defer></script>
 </head>
 <body>
-<div id="sheet"><button type="button" id="skip">Skip to the page</button></div>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="poster">
-  <nav class="top" aria-label="Main">
-    <a class="name" href="/">Surfold</a>
-    <a href="#privacy">Privacy</a>
-    <a href="#ai">AI</a>
-    <a href="#start">Download</a>
-  </nav>
-  <div class="hero">
-    <div class="say">
-      <h1>Surf wide.<br>Fold it up.</h1>
-      <p class="lead">Surfold is a browser for Windows. It blocks trackers from the start, and turns a pile of open tabs into one table you can read.</p>
-      <a class="get" href="https://github.com/diabaths/surfold-releases/releases/latest/download/SurfoldSetup.exe">Download for Windows</a>
-      <p class="fine">Free, about 6 MB. Windows 10 and 11.</p>
-    </div>
-    <div class="show">
-      <img class="mark" src="surfold.webp" width="710" height="900" alt="">
-      <div class="film" id="film"><video id="movie" muted playsinline preload="auto" poster="film-end.webp" width="1920" height="1020" aria-label="A recording of Surfold: a question about the open page is answered, three pages open in tabs, and Fold puts them in one table."><source src="film.mp4" type="video/mp4"></video></div>
-      <button type="button" id="again">Watch it again</button>
-    </div>
+
+<header class="hero" id="hero" data-scene="wide">
+  <video class="sea" id="sea" autoplay muted loop playsinline preload="auto" poster="sea.webp" aria-hidden="true"><source src="sea.mp4" type="video/mp4"></video>
+  <div class="panes" aria-hidden="true">
+    <figure><img src="teahupoo.webp" alt=""></figure>
+    <figure><img src="mavericks.webp" alt=""></figure>
+    <figure><img src="nazare.webp" alt=""></figure>
   </div>
-  <svg class="sea" viewBox="0 0 1440 330" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#ffb640" d="M0 120C190 20 330 30 520 110S890 230 1080 130 1340 20 1440 60V324H0Z"/>
-    <path fill="#f9772e" d="M0 180C200 80 350 90 540 165S900 280 1090 185 1340 80 1440 115V324H0Z"/>
-    <path fill="#e5402a" d="M0 236C210 140 370 150 560 218S910 320 1100 238 1340 140 1440 170V324H0Z"/>
-    <path fill="#b81a2e" d="M0 290C220 200 390 208 580 268S920 350 1110 288 1340 200 1440 225V350H0Z"/>
-  </svg>
+  <div class="shade"></div>
+  <div class="names" aria-hidden="true"><span>Teahupo‘o</span><span>Mavericks</span><span>Nazaré</span></div>
+
+  <nav class="top" aria-label="Main">
+    <a class="name" href="#hero"><img src="surfold.webp" width="710" height="900" alt="">Surfold</a>
+    <a href="#inside">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#made">How it is made</a>
+    <a class="pill" href="#start">Download</a>
+  </nav>
+
+  <div class="say">
+    <h1>Surf wide. <span>Fold it up.</span></h1>
+    <p>A private browser for Windows. Ask it to open pages, then fold them into one table.</p>
+    <a class="get" href="https://github.com/diabaths/surfold-releases/releases/latest/download/SurfoldSetup.exe">Download for Windows</a>
+  </div>
+
+  <div class="table" role="img" aria-label="Three pages about surf spots in one table, each value checked against its page.">
+    <table>
+      <thead><tr><td></td><th>Teahupo‘o</th><th>Mavericks</th><th>Nazaré</th></tr></thead>
+      <tbody>
+        <tr><th>Country</th><td>France <i>✓</i></td><td>US <i>✓</i></td><td>Portugal <i>?</i></td></tr>
+        <tr><th>Wave height</th><td class="no">not stated</td><td>over 60 ft (18 m) <i>✓</i></td><td>26.2 m (86 ft) <i>✓</i></td></tr>
+        <tr><th>Under the wave</th><td>shallow coral reef <i>✓</i></td><td class="no">not stated</td><td>Nazaré Canyon <i>✓</i></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ask" aria-hidden="true"><span id="typed"></span><b></b></div>
+  <button class="hold" id="hold" type="button">Pause</button>
 </header>
 
 <main id="main">
-  <section class="deck" aria-labelledby="try">
-    <div class="deck-in">
-      <h2 id="try">Try it here</h2>
-      <p>This is a small copy of the window with made-up pages. Pick what to ask.</p>
-      <div class="asks" role="group" aria-label="What to ask">
-        <button type="button" data-do="fold" aria-pressed="false">Fold these three tabs</button>
-        <button type="button" data-do="open" aria-pressed="false">Open the original song</button>
-        <button type="button" data-do="who" aria-pressed="false">What does he play on?</button>
-      </div>
-      <div class="win" id="win">
-        <div class="tabs" id="tabs"></div>
-        <div class="bar"><span id="addr"></span></div>
-        <div class="room">
-          <div class="page" id="page"></div>
-          <div class="ai"><p class="q" id="q"></p><p class="a" id="a" aria-live="polite"></p></div>
-        </div>
-      </div>
+  <section class="tunnel" id="tunnel" aria-labelledby="through">
+    <div class="stick">
+      <img class="barrel" id="barrel" src="barrel.webp" width="2016" height="1152" alt="">
+      <div class="light" id="light"></div>
+      <h2 id="through">See it from the inside</h2>
+      <div class="film" id="film"><video id="movie" muted playsinline loop preload="metadata" poster="film-end.webp" width="1920" height="1020" aria-label="A recording of Surfold: a question about the open page is answered, three pages open in tabs, and Fold puts them in one table."><source src="film.mp4" type="video/mp4"></video></div>
     </div>
   </section>
 
-  <section class="plain" id="fold">
-    <h2>Five pages in, one table out</h2>
-    <div>
-      <p>Open the laptops, the flats or the flights you are choosing between, then press Fold. Surfold reads each page and puts price, size, date and the rest side by side.</p>
+  <section class="after">
+    <p class="big">That was Surfold at work. It answered from the page, opened three more, and folded them into a table.</p>
+    <div class="two">
+      <p>Fold works on anything you are choosing between: laptops, flats, flights. It reads each page and puts price, size, date and the rest side by side.</p>
       <p>Every value is looked up again in the page it came from. Click one and you land on the sentence that says it. If it cannot be found there, the table tells you.</p>
     </div>
   </section>
 
-  <section class="plain" id="privacy">
-    <h2>Private before you touch a setting</h2>
-    <dl>
-      <div><dt>Ads and trackers</dt><dd>Known ad and tracking addresses are blocked. You can switch it off for one site.</dd></div>
-      <div><dt>Cookies from other sites</dt><dd>Not sent. A shop does not hear about you from the news page you are reading.</dd></div>
-      <div><dt>Private window</dt><dd>A separate copy with its own temporary data, deleted when you close it.</dd></div>
-      <div><dt>Tor window</dt><dd>Everything goes through Tor, or it does not go at all. Surfold downloads Tor from the Tor Project the first time you ask for it.</dd></div>
-      <div><dt>No account</dt><dd>Nothing to sign up for. Surfold has no usage statistics; it asks GitHub for updates and block lists from their sources.</dd></div>
-    </dl>
-  </section>
-
-  <section class="plain" id="ai">
-    <h2>An AI you choose, or none</h2>
-    <div>
-      <p>Connect the provider you already use, or a model that runs on your own computer with Ollama. Without one, Surfold is simply a browser.</p>
-      <p>Ask about the page in front of you. It can search the web for what the page does not say, and open what it finds in a new tab, but only when you ask it to. Links it cannot trace to a page or a search are marked as not checked.</p>
-      <p>Your keys stay encrypted on your computer. The text of a page goes only to the provider you chose, and never from a private window without your yes.</p>
+  <section class="inside" id="inside" aria-labelledby="board">
+    <h2 id="board">Everything on board</h2>
+    <div class="group">
+      <h3>Browse</h3>
+      <dl>
+        <div><dt>Fold</dt><dd>Several open pages become one table.</dd></div>
+        <div><dt>Workspaces</dt><dd>Keep work, trips and shopping apart.</dd></div>
+        <div><dt>Your tabs come back</dt><dd>After a restart, the ones you left are there.</dd></div>
+        <div><dt>Tab previews</dt><dd>Point at a tab and see the page.</dd></div>
+        <div><dt>Find an open tab</dt><dd>Type part of its name in the address bar.</dd></div>
+        <div><dt>Picture in picture</dt><dd>The video stays on top while you read.</dd></div>
+        <div><dt>Extensions</dt><dd>Add them from the Chrome Web Store.</dd></div>
+        <div><dt>Search engines</dt><dd>Pick one, or add your own address.</dd></div>
+        <div><dt>Light and dark</dt><dd>Two themes, and a start page with widgets.</dd></div>
+      </dl>
     </div>
-    <img class="wide" src="ai.webp" width="1920" height="1020" loading="lazy" alt="Surfold with an article about Nazaré. The AI panel beside it has answered a question and opened the article in a new tab.">
+    <div class="group">
+      <h3>Ask</h3>
+      <dl>
+        <div><dt>The page in front of you</dt><dd>Articles and PDF files. Answers point to where they came from.</dd></div>
+        <div><dt>The web</dt><dd>When the page does not say, it searches.</dd></div>
+        <div><dt>Open it for me</dt><dd>The AI opens what it found in new tabs, when you ask.</dd></div>
+        <div><dt>Plain commands</dt><dd>“Open YouTube and find…”, in English or Greek.</dd></div>
+        <div><dt>Your choice of AI</dt><dd>Claude, DeepSeek, OpenAI, Gemini, Mistral and others, with your own key.</dd></div>
+        <div><dt>Or nobody’s server</dt><dd>A model on your own computer, with Ollama.</dd></div>
+        <div><dt>Talk</dt><dd>Dictate with the voice typing of Windows.</dd></div>
+        <div><dt>Or none at all</dt><dd>Without an AI, Surfold is simply a browser.</dd></div>
+      </dl>
+    </div>
   </section>
 
-  <section class="go" id="start">
-    <h2>Take it out for a day</h2>
-    <p>Surfold is young and made by one person. Keep your current browser installed while you try it.</p>
-    <a class="get" href="https://github.com/diabaths/surfold-releases/releases/latest/download/SurfoldSetup.exe">Download for Windows</a>
-    <p>Windows may say it does not know the publisher, because the installer is not signed with a paid certificate yet. Choose "More info", then "Run anyway".</p>
-    <p>Pages are drawn by Microsoft's WebView2, the same engine as Edge, which Windows keeps up to date.</p>
+  <section class="privacy" id="privacy" aria-labelledby="quiet">
+    <video class="walk" id="walk" muted loop playsinline preload="none" poster="walk.webp" aria-hidden="true"><source src="walk.mp4" type="video/mp4"></video>
+    <div class="list">
+      <h2 id="quiet">Nobody follows you to the beach</h2>
+      <dl>
+        <div><dt>Ads and trackers</dt><dd>Known ad and tracking addresses are blocked. You can switch it off for one site.</dd></div>
+        <div><dt>Cookies from other sites</dt><dd>Not sent. A shop does not hear about you from the news page you are reading.</dd></div>
+        <div><dt>Fraud pages</dt><dd>You get a warning first. The check happens on your computer.</dd></div>
+        <div><dt>Private window</dt><dd>A separate copy with its own temporary data, deleted when you close it.</dd></div>
+        <div><dt>Tor window</dt><dd>Everything goes through Tor, or it does not go at all. Surfold downloads Tor from the Tor Project the first time you ask for it.</dd></div>
+        <div><dt>Your keys</dt><dd>Encrypted on your computer. A page’s text goes only to the AI you chose.</dd></div>
+        <div><dt>No account</dt><dd>Nothing to sign up for, and no usage statistics.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="made" id="made" aria-labelledby="how">
+    <div class="words">
+      <h2 id="how">How it is made</h2>
+      <p class="big">By one person, in small pieces that fit together.</p>
+      <ol>
+        <li><b>The part you see</b> Tabs, menus and panels are plain HTML, CSS and JavaScript, about 10,600 lines. No framework.</li>
+        <li><b>The core</b> Written in Blood, a compiled language. It talks to the AI you chose and keeps your conversations and keys. About 3,200 lines.</li>
+        <li><b>The window</b> A layer in C, about 7,000 lines, holds the tabs and the privacy rules.</li>
+        <li><b>The engine</b> Pages are drawn by Microsoft’s WebView2, the same engine as Edge. Windows keeps it up to date.</li>
+      </ol>
+      <p>The installer is about 6 MB. The newest build passed 571 automatic checks, and every update is signed.</p>
+    </div>
+    <div class="stack" id="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="last" id="start" aria-labelledby="go">
+    <img class="still" id="still" src="wave.webp" width="2016" height="1152" alt="">
+    <canvas id="water" aria-hidden="true"></canvas>
+    <div class="end">
+      <h2 id="go">Take it out for a day</h2>
+      <p>Surfold is young. Keep your current browser installed while you try it.</p>
+      <a class="get" href="https://github.com/diabaths/surfold-releases/releases/latest/download/SurfoldSetup.exe">Download for Windows</a>
+      <p class="fine">Free, for Windows 10 and 11. Windows may say it does not know the publisher, because the installer does not have a paid certificate yet. Choose “More info”, then “Run anyway”.</p>
+    </div>
   </section>
 </main>
+
 <footer>
-  <div><p>This page sets no cookies and loads nothing from other sites.</p>
-  <p class="credit">The recording is real, with the waiting cut short. It shows <a href="https://en.wikipedia.org/wiki/Big_wave_surfing">Wikipedia</a> articles (CC BY-SA 4.0). Photo of Mavericks: Shalom Jacobovitz, CC BY-SA 2.0.</p></div>
   <p><a href="https://github.com/diabaths/surfold-releases/releases">All versions</a> <a href="https://github.com/diabaths/surfold-releases/issues">Report a problem</a></p>
+  <p>This page sets no cookies and loads nothing from other sites.</p>
+  <details>
+    <summary>Pictures and credits</summary>
+    <p>The recording of Surfold is real, with the waiting cut short. It shows <a href="https://en.wikipedia.org/wiki/Big_wave_surfing">Wikipedia</a> articles (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+    <p>Photos, cropped and coloured: Mavericks by Shalom Jacobovitz (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>), Nazaré by Luís Ascenso (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), Teahupo‘o by Saga70 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). The coloured versions carry the same licences.</p>
+    <p>Sea footage from <a href="https://mixkit.co/">Mixkit</a>. The barrel and the last wave were made with an image model.</p>
+  </details>
 </footer>
-<script src="demo.js"></script>
 </body>
 </html>
